@@ -35,7 +35,6 @@ jobs:
           platformio --version
       - name: Run airrohr-firmware builds
         run: |
-          pio pkg exec -p "platformio/framework-arduinoespressif8266"
           cd airrohr-firmware && pwd && ls -l && platformio run && ls -l builds/
       - name: Run update-loader build
         if: contains(github.ref_name,'esp32') == false
