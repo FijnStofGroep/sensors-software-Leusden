@@ -26,7 +26,6 @@ const char INTL_SDS011[] PROGMEM = "SDS011 ({pm})";
 const char INTL_PMS[] PROGMEM = "Plantower PMS(1,3,5,6,7)003 ({pm})";
 const char INTL_HPM[] PROGMEM = "Honeywell PM ({pm})";
 const char INTL_NPM[] PROGMEM = "Tera Sensor Next PM ({pm})";
-const char INTL_NPM_FULLTIME[] PROGMEM = "Next PM fulltime";
 const char INTL_NPM_FULLTIME[] PROGMEM = "Fan aan";
 #define INTL_NPM_HEATER_MODE "Verwarmings Mode"                          //const char INTL_NPM_HEATER_MODE[] PROGMEM = "Heater Mode";
 #define INTL_NPM_HEATER_ELEMENT  "verwarming "                           // use in web_status page.

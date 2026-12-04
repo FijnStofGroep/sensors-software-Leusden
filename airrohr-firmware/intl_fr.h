@@ -26,6 +26,8 @@ const char INTL_PMS[] PROGMEM = "Plantower PMS(1,3,5,6,7)003 ({pm})";
 const char INTL_HPM[] PROGMEM = "Honeywell détecteur de particules fines";
 const char INTL_NPM[] PROGMEM = "Tera Sensor Next PM ({pm})";
 const char INTL_NPM_FULLTIME[] PROGMEM = "Next PM permanent";
+#define INTL_NPM_HEATER_MODE "Heater Mode"                           //const char INTL_NPM_HEATER_MODE[] PROGMEM = "Heater Mode";
+#define INTL_NPM_HEATER_ELEMENT  "Heater "                           // use in web_status page.
 const char INTL_IPS[] PROGMEM = "Piera Systems IPS-7100 ({pm})";
 const char INTL_SEN5X[] PROGMEM = "Sensirion I2C SEN5X ({pm}, {t}, {h}, {voc}, {nox})";
 const char INTL_SPS30[] PROGMEM = "Sensirion SPS30 ({pm})";
@@ -113,6 +115,8 @@ const char INTL_DEVICE_STATUS[] PROGMEM = "Etat de l'appareil";
 const char INTL_SAVE_AND_RESTART[] PROGMEM = "Sauvegarder et redémarrer";
 #define INTL_FIRMWARE "Firmware"
 const char INTL_DEBUG_SETTING_TO[] PROGMEM = "Paramètres de débogage";
+#define INTL_ON "On"
+#define INTL_OFF "Off"
 #define INTL_NONE "aucun"
 #define INTL_ERROR "erreur"
 #define INTL_WARNING "avertissement"
@@ -144,6 +148,7 @@ const char INTL_ALTITUDE[] PROGMEM = "Altitude";
 const char INTL_TIME_UTC[] PROGMEM = "Heure (UTC)";
 const char INTL_SIGNAL_STRENGTH[] PROGMEM = "Force du signal";
 const char INTL_SIGNAL_QUALITY[] PROGMEM = "Qualité du signal";
+
 #define INTL_NUMBER_OF_MEASUREMENTS "Nombre de mesures"
 #define INTL_NUMBER_OF_RADARMOTION "Nombre radar motions"
 #define INTL_TIME_SENDING_MS "Durée de la transmission des mesures"
@@ -151,19 +156,19 @@ const char INTL_SIGNAL_QUALITY[] PROGMEM = "Qualité du signal";
 #define INTL_PARAMETER "Paramètres"
 #define INTL_VALUE "Valeur"
 
+#define INTL_ENABLE_MOREWIFI "Enable more Wifi SSID (enable after reboot)"
+#define INTL_MORE_TEMP_SENSORS "Temperature Sensors"
+const char INTL_SENSOR_FAN_ON[] PROGMEM = "Fan always on";
+const char INTL_SEN5X_PIN16[] PROGMEM = "On = PIN 16 (SEN55), Off = PIN 1 (SPS30)";
+const char INTL_SENSORCOMMUNITY[] PROGMEM = "Sensor Community:";
 
-#define INTL_ENABLE_S7000 "Enable S7000 LTE"
+//const char INTL_UPDATE_FIRMWARE[] PROGMEM = "Update Firmware";
+#define INTL_UPDATE_FIRMWARE "Update Firmware"
 
-const char INTL_SIM7000_CONFIGURATION[] PROGMEM = "Sim7000 LTE";
-const char INTL_SIM7000[] PROGMEM = "Sim7000 LTE";
-const char INTL_SIM7000_DIS[] PROGMEM = "Disable";
-
-const char INTL_SIM_APN[] PROGMEM = "APN";
-const char INTL_SIM_ID[] PROGMEM = "ID";
-const char INTL_SIM_GPS[] PROGMEM = "GPS";
-const char INTL_SIM_TYPE[] PROGMEM = "Type";
-const char INTL_SIM_MODE[] PROGMEM = "Mode";
+#define INTL_SENSIRION_MODEL "Sensirion Model  "
+#define INTL_SEN5X_EMP_PM "Emulate PM SEN5X"
+#define INTL_SEN5X_EMP_TH "Emulate TH SEN5X"
 
 #define INTL_ENABLE_RCWL_0516 "Enable Radar Motion (after enable reboot and insert server credentials)"
 
-#define INTL_MODE "Mode"
+//#define INTL_MODE "Mode"
