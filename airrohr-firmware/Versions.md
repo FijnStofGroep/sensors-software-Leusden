@@ -1,4 +1,8 @@
 
+FWL-2026-11-P2
+ * Add SEN65 
+
+
 FWL-2025-10-P7
 * Add Tera NextPM sensor Heater mode option: (NONE, OFF, ON, AUTO-REGULATED, HEATING_CONTROL).
   - Note: HEATING_CONTROL => humidity > 65% Heater ON, humidity < 60% Heater OFF.
@@ -35,9 +39,6 @@ FWL-2023-12-B1  (Fijnstof Werkgroep Leusden)
 FWL-2023-11-B1  (Fijnstof Werkgroep Leusden)
 * Add multi SSID
 * WIFI retry (5)
-
-FWL-2023-09-B1  (Fijnstof Werkgroep Leusden)
-* Add sim7000 LTE
 
 FWL-2023-08-B1  (Fijnstof Werkgroep Leusden)
 * SEN5X sensor
