@@ -147,11 +147,11 @@
  * RAM:     [=====     ]  46.9% (used 38412 bytes from 81920 bytes)		*
  * PROGRAM: [=======   ]  63.7% (used 665253 bytes from 1044464 bytes)	*
  * 																		*
- * latest build 2026-11-19	FWL-2026-11-P2								*
- * PLATFORM: Espressif 8266 (3.1.0) > NodeMCU 1.0 (ESP-12E Module)		*
+ * latest build 2026-12-09	FWL-2026-11-P3								*
+ * PLATFORM: Espressif 8266 (3.2.0) > NodeMCU 1.0 (ESP-12E Module)		*
  * HARDWARE: ESP8266 160MHz, 80KB RAM, 4MB Flash						*
- * RAM:     [=====     ]  47.4% (used 38868 bytes from 81920 bytes)		*
- * PROGRAM: [=======   ]  64.2% (used 670105 bytes from 1044464 bytes)	*
+ * RAM:     [=====     ]  47.5% (used 38900 bytes from 81920 bytes)		*
+ * PROGRAM: [=======   ]  64.1% (used 669901 bytes from 1044464 bytes)	*
  ************************************************************************/
 
 // VS: Convert Arduino file to C++ manually.
@@ -166,7 +166,7 @@
  #define SOFTWARE_VERSION_STR "FWL-2026-07-B1"
 #else
 // Production / Release version:
- #define SOFTWARE_VERSION_STR "FWL-2026-11-P2"
+ #define SOFTWARE_VERSION_STR "FWL-2026-11-P3"
 #endif
 
 String SOFTWARE_VERSION(SOFTWARE_VERSION_STR);
@@ -4255,15 +4255,17 @@ static void webserver_data_json()
 
 		if (cfg::IsSen5x_read() && !is_Sen5x_init_failed)
 		{// Add VOC index to sensor data.json string.
-			s1.remove(s1.length() - 2);	// remove "]}"
-			s1 += ',';
+			s1.replace("SEN5X", SENSOR_SEN55);		// replace temp/hummidity/NOx/VOC Sensor Type Name.
 
-			s1.replace(F("_co2_ppm"), F("_NOx"));
-			//add_Value2Json(s1, FPSTR((String(SENSORS_SEN55) + F("_NOx")).c_str()), FPSTR(DBG_TXT_NOX), last_value_SEN5X_NOX);
-			add_Value2Json(s1, FPSTR((String(SENSORS_SEN55) + F("_VOC")).c_str()), FPSTR(DBG_TXT_VOC), last_value_SEN5X_VOC);
+			// s1.remove(s1.length() - 2);	// remove "]}"
+			// s1 += ',';
 
-			s1.remove(s1.length() - 1);				// remove ','
-			s1 += "]}";								// set JSON end chars.
+			// s1.replace(F("_co2_ppm"), F("_NOx"));
+			// //add_Value2Json(s1, FPSTR((String(SENSORS_SEN55) + F("_NOx")).c_str()), FPSTR(DBG_TXT_NOX), last_value_SEN5X_NOX);
+			// add_Value2Json(s1, FPSTR((String(SENSORS_SEN55) + F("_VOC")).c_str()), FPSTR(DBG_TXT_VOC), last_value_SEN5X_VOC);
+
+			// s1.remove(s1.length() - 1);				// remove ','
+			// s1 += "]}";								// set JSON end chars.
 		}
 
 		age = msSince(starttime);
@@ -4305,15 +4307,17 @@ static void webserver_metrics_endpoint()
 
 	if (cfg::IsSen5x_read() && !is_Sen5x_init_failed)
 	{// Add VOC index to sensor page_content string.
-		data_sensemap.remove(data_sensemap.length() - 2); // remove "]}"
-		data_sensemap += ',';
+		data_sensemap.replace("SEN5X", SENSOR_SEN55);		// replace temp/hummidity/NOx/VOC Sensor Type Name.
 
-		data_sensemap.replace(F("_co2_ppm"), F("_NOx"));
-		// add_Value2Json(s1, FPSTR((String(SENSORS_SEN55) + F("_NOx")).c_str()), FPSTR(DBG_TXT_NOX), last_value_SEN5X_NOX);
-		add_Value2Json(data_sensemap, FPSTR((String(SENSORS_SEN55) + F("_VOC")).c_str()), FPSTR(DBG_TXT_VOC), last_value_SEN5X_VOC);
+		// data_sensemap.remove(data_sensemap.length() - 2); // remove "]}"
+		// data_sensemap += ',';
 
-		data_sensemap.remove(data_sensemap.length() - 1);	// remove ','
-		data_sensemap += "]}";								// set JSON end chars.
+		// data_sensemap.replace(F("_co2_ppm"), F("_NOx"));
+		// // add_Value2Json(s1, FPSTR((String(SENSORS_SEN55) + F("_NOx")).c_str()), FPSTR(DBG_TXT_NOX), last_value_SEN5X_NOX);
+		// add_Value2Json(data_sensemap, FPSTR((String(SENSORS_SEN55) + F("_VOC")).c_str()), FPSTR(DBG_TXT_VOC), last_value_SEN5X_VOC);
+
+		// data_sensemap.remove(data_sensemap.length() - 1);	// remove ','
+		// data_sensemap += "]}";								// set JSON end chars.
 	}
 
 	DeserializationError err = deserializeJson(json2data, data_sensemap);
@@ -6661,6 +6665,9 @@ static void fetchSensorSEN5X_THN(String &s)
 
 		add_Value2Json(s, FPSTR((result_SEN5X + F("temperature")).c_str()), FPSTR(DBG_TXT_TEMPERATURE), last_value_SEN5X_T);
 		add_Value2Json(s, FPSTR((result_SEN5X + F("humidity")).c_str()),    FPSTR(DBG_TXT_HUMIDITY),    last_value_SEN5X_H);
+
+		debug_outln_info( FPSTR(DBG_TXT_NOX), last_value_SEN5X_NOX);
+		debug_outln_info( FPSTR(DBG_TXT_VOC), last_value_SEN5X_VOC);
 
 	// sensor community server can't handle this ID, (server response code = 400)
 	// only VOC value debugline.
@@ -9075,6 +9082,7 @@ static unsigned long sendDataToMQTTBroker(String &data)
 		//data_sensemap.clear();
 		data_sensemap = data;
 
+#ifdef TEST_ToSkip_MQTTBroker		// moved to loop() function.
 		if (cfg::IsSen5x_read() && !is_Sen5x_init_failed)
 		{
 			String result_SEN5X = F("SEN5X_");
@@ -9096,6 +9104,7 @@ static unsigned long sendDataToMQTTBroker(String &data)
 				data = data_sensemap;
 			}
 		}
+#endif
 
 		sendmqtt(data_sensemap);
 
@@ -9533,6 +9542,12 @@ void loop(void)
 				pin = memcmp(cfg::sen5x_sym_th, SENSOR_SCD30, 6) == 0 ? SEN5X_SCD30_TH_API_PIN : SEN5X_SHT3X_TH_API_PIN;
 				sum_send_time += sendSensorCommunity(result_TH, pin, FPSTR(SENSORS_SEN5X_TH), "SEN55_");
 			}
+
+			// Add SEN55 field_ID to data string for sending to OptionalApis webserver's.
+			String result_SEN5X = F("SEN5X_");
+			add_Value2Json(data, FPSTR((result_SEN5X + F("NOX")).c_str()), String(last_value_SEN5X_NOX));
+			add_Value2Json(data, FPSTR((result_SEN5X + F("VOC")).c_str()), String(last_value_SEN5X_VOC));
+			//add_Value2Json(data, FPSTR((String(SENSORS_SEN55) + F("_TS")).c_str()), String(last_value_SEN5X_TS));
 
 			result = emptyString;
 		}
